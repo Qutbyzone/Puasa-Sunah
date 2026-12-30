@@ -22,7 +22,7 @@ window.MPI_DATA = {
       subtitle: "Hakikat & Perbedaan Puasa",
       badgeId: "lencana-1-pantai.png",
       badgeName: "Lencana Pengetahuan",
-      bgImage: "assets/backgrounds/bg-pantai.png",
+      bgImage: "assets/backgrounds/bg-pantai.jpg",
       desc: "Pelajari pengertian puasa secara bahasa dan syariat, hakikat puasa sunah, serta perbedaannya dengan puasa wajib.",
       kakaGreeting: "Assalamu'alaikum sahabat penjelajah! Di Pantai Pengetahuan yang sejuk ini, mari kita cari tahu rahasia di balik indahnya puasa sunah!",
       objectives: [
@@ -38,7 +38,7 @@ window.MPI_DATA = {
       subtitle: "Jenis & Waktu Puasa Sunah",
       badgeId: "lencana-2-hutan.png",
       badgeName: "Lencana Kalender",
-      bgImage: "assets/backgrounds/bg-hutan.png",
+      bgImage: "assets/backgrounds/bg-hutan.jpg",
       desc: "Telusuri rimbunnya Hutan Kalender untuk mengenal 8 jenis puasa sunah yang diajarkan Rasulullah saw. beserta jadwal pelaksanaannya.",
       kakaGreeting: "Wah, pohon-pohon di Hutan Kalender ini menyimpan jadwal puasa sunah! Ayo temukan waktu-waktu yang dicintai Rasulullah saw.!",
       objectives: [
@@ -54,7 +54,7 @@ window.MPI_DATA = {
       subtitle: "Ketentuan, Dalil & Keutamaan",
       badgeId: "lencana-3-gua.png",
       badgeName: "Lencana Hadis",
-      bgImage: "assets/backgrounds/bg-gua.png",
+      bgImage: "assets/backgrounds/bg-gua.jpg",
       desc: "Nyalakan lentera di dalam Gua Hadis untuk membaca ketentuan berniat, dalil hadis terpercaya, dan keutamaan berpuasa sunah.",
       kakaGreeting: "Masya Allah, dinding gua ini berhias ukiran emas penuh hikmah! Mari kita pelajari ketentuan niat dan keutamaan puasa sunah!",
       objectives: [
@@ -70,7 +70,7 @@ window.MPI_DATA = {
       subtitle: "Nilai Sikap, Toleransi & Pengamalan",
       badgeId: "lencana-4-desa.png",
       badgeName: "Lencana Inspirasi",
-      bgImage: "assets/backgrounds/bg-desa.png",
+      bgImage: "assets/backgrounds/bg-desa.jpg",
       desc: "Berkunjung ke Desa Inspirasi untuk meneladani sikap ikhlas, jujur, menghormati teman, dan beribadah sesuai kemampuan tanpa bersikap riya'.",
       kakaGreeting: "Warga Desa Inspirasi hidup rukun dan saling menghormati! Ayo bantu mereka memecahkan persoalan sehari-hari dengan sikap yang bijak!",
       objectives: [
@@ -86,7 +86,7 @@ window.MPI_DATA = {
       subtitle: "Evaluasi Komprehensif & Refleksi",
       badgeId: "lencana-5-puncak.png",
       badgeName: "Lencana Kebiasaan",
-      bgImage: "assets/backgrounds/bg-puncak.png",
+      bgImage: "assets/backgrounds/bg-puncak.jpg",
       desc: "Uji seluruh ilmu yang telah kamu kumpulkan di puncak tertinggi Pulau Hikmah melalui 15 tantangan komprehensif!",
       kakaGreeting: "Alhamdulillah kita telah tiba di Puncak Kebiasaan! Tunjukkan kemampuan terbaikmu dalam kuis akhir penjelajah sejati!",
       objectives: [
@@ -130,7 +130,7 @@ window.MPI_DATA = {
                   <strong>Dikerjakan:</strong> Mendapat pahala dan cinta dari Allah Swt.
                 </div>
                 <div class="formula-item neutral">
-                  <span class="badge-icon">👌</span>
+                  <span class="badge-icon">👎</span>
                   <strong>Ditinggalkan:</strong> Tidak berdosa dan tidak mendapat sanksi.
                 </div>
               </div>

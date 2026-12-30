@@ -1,7 +1,7 @@
 /**
  * EKSPEDISI PUASA SUNAH – Petualangan di Pulau Hikmah
- * Modul Tata Suara & Voice Over MP3/WAV (audio.js)
- * Mendukung File Audio MP3 Nyata + Fallback Web Audio API & Web Speech API
+ * Modul Tata Suara & Voice Over WAV (audio.js)
+ * Voice-over rekaman WAV; tanpa TTS sintetis
  */
 
 window.MPI_AUDIO = {
@@ -16,200 +16,112 @@ window.MPI_AUDIO = {
   pendingAutoplayKey: null,
   pendingAutoplayEnd: null,
 
-  // DAFTAR FILE VOICE OVER (MENDUKUNG FORMAT WAV MAUPUN MP3)
+  // DAFTAR FILE VOICE OVER WAV
   // Lokasi folder: assets/audio/narration/
   voMap: {
     // 01. Cover & Judul (SCR-001)
     "SCR-001": [
       "assets/audio/narration/vo-01-cover.wav",
-      "assets/audio/narration/vo-01-cover.mp3",
-      "assets/audio/narration/vo-cover-judul.wav",
-      "assets/audio/narration/vo-cover-judul.mp3"
     ],
     "cover-judul": [
       "assets/audio/narration/vo-01-cover.wav",
-      "assets/audio/narration/vo-01-cover.mp3",
-      "assets/audio/narration/vo-cover-judul.wav",
-      "assets/audio/narration/vo-cover-judul.mp3"
     ],
     "vo-01-cover": [
       "assets/audio/narration/vo-01-cover.wav",
-      "assets/audio/narration/vo-01-cover.mp3"
     ],
 
     // 02. Identitas / Pendaftaran Murid (SCR-002)
     "SCR-002": [
       "assets/audio/narration/vo-02-pendaftaran.wav",
-      "assets/audio/narration/vo-02-pendaftaran.mp3",
       "assets/audio/narration/vo-salam-pembuka.wav",
-      "assets/audio/narration/vo-salam-pembuka.mp3"
     ],
     "salam-pembuka": [
       "assets/audio/narration/vo-02-pendaftaran.wav",
-      "assets/audio/narration/vo-02-pendaftaran.mp3",
       "assets/audio/narration/vo-salam-pembuka.wav",
-      "assets/audio/narration/vo-salam-pembuka.mp3"
     ],
 
     // 03. Kisah Awal Slide 1, 2, 3 (SCR-003)
     "cerita-1": [
       "assets/audio/narration/vo-03-kisah-1.wav",
-      "assets/audio/narration/vo-03-kisah-1.mp3",
-      "assets/audio/narration/vo-cerita-1.wav",
-      "assets/audio/narration/vo-cerita-1.mp3"
     ],
     "cerita-2": [
       "assets/audio/narration/vo-03-kisah-2.wav",
-      "assets/audio/narration/vo-03-kisah-2.mp3",
-      "assets/audio/narration/vo-cerita-2.wav",
-      "assets/audio/narration/vo-cerita-2.mp3"
     ],
     "cerita-3": [
       "assets/audio/narration/vo-03-kisah-3.wav",
-      "assets/audio/narration/vo-03-kisah-3.mp3",
-      "assets/audio/narration/vo-cerita-3.wav",
-      "assets/audio/narration/vo-cerita-3.mp3"
     ],
     "SCR-003-slide-1": [
       "assets/audio/narration/vo-03-kisah-1.wav",
-      "assets/audio/narration/vo-03-kisah-1.mp3",
-      "assets/audio/narration/vo-cerita-1.wav",
-      "assets/audio/narration/vo-cerita-1.mp3"
     ],
     "SCR-003-slide-2": [
       "assets/audio/narration/vo-03-kisah-2.wav",
-      "assets/audio/narration/vo-03-kisah-2.mp3",
-      "assets/audio/narration/vo-cerita-2.wav",
-      "assets/audio/narration/vo-cerita-2.mp3"
     ],
     "SCR-003-slide-3": [
       "assets/audio/narration/vo-03-kisah-3.wav",
-      "assets/audio/narration/vo-03-kisah-3.mp3",
-      "assets/audio/narration/vo-cerita-3.wav",
-      "assets/audio/narration/vo-cerita-3.mp3"
     ],
 
     // 04. Peta Jelajah Pulau Hikmah (SCR-004)
     "SCR-004": [
       "assets/audio/narration/vo-04-peta.wav",
-      "assets/audio/narration/vo-04-peta.mp3"
     ],
 
     // 05. Misi 1: Pantai Pengetahuan (SCR-005)
     "SCR-005": [
       "assets/audio/narration/vo-05-misi1.wav",
-      "assets/audio/narration/vo-05-misi1.mp3",
       "assets/audio/narration/vo-misi1-panduan.wav",
-      "assets/audio/narration/vo-misi1-panduan.mp3"
     ],
     "misi1-panduan": [
       "assets/audio/narration/vo-05-misi1.wav",
-      "assets/audio/narration/vo-05-misi1.mp3",
       "assets/audio/narration/vo-misi1-panduan.wav",
-      "assets/audio/narration/vo-misi1-panduan.mp3"
     ],
 
     // 06. Misi 2: Hutan Kalender (SCR-006)
     "SCR-006": [
       "assets/audio/narration/vo-06-misi2.wav",
-      "assets/audio/narration/vo-06-misi2.mp3"
     ],
 
     // 07. Misi 3: Gua Hadis (SCR-007)
     "SCR-007": [
       "assets/audio/narration/vo-07-misi3.wav",
-      "assets/audio/narration/vo-07-misi3.mp3"
     ],
 
     // 08. Misi 4: Desa Inspirasi (SCR-008)
     "SCR-008": [
       "assets/audio/narration/vo-08-misi4.wav",
-      "assets/audio/narration/vo-08-misi4.mp3"
     ],
 
     // 09. Misi 5: Puncak Kebiasaan (SCR-009)
     "SCR-009": [
       "assets/audio/narration/vo-09-misi5.wav",
-      "assets/audio/narration/vo-09-misi5.mp3"
     ],
 
     // 10. Rapor Capaian Ekspedisi (SCR-010)
     "SCR-010": [
       "assets/audio/narration/vo-10-rapor.wav",
-      "assets/audio/narration/vo-10-rapor.mp3"
     ],
 
     // 11. Ruang Koleksi Lencana (SCR-011)
     "SCR-011": [
       "assets/audio/narration/vo-11-lencana.wav",
-      "assets/audio/narration/vo-11-lencana.mp3"
     ],
 
     // 12. Refleksi & Doa (SCR-012)
     "SCR-012": [
       "assets/audio/narration/vo-12-refleksi.wav",
-      "assets/audio/narration/vo-12-refleksi.mp3"
     ],
 
     // 13. Ruang Materi Pembelajaran (SCR-013)
     "SCR-013": [
       "assets/audio/narration/vo-13-materi.wav",
-      "assets/audio/narration/vo-13-materi.mp3"
     ],
 
     // Efek Feedback
     "jawaban-benar": [
       "assets/audio/narration/vo-jawaban-benar.wav",
-      "assets/audio/narration/vo-jawaban-benar.mp3"
     ],
     "klaim-lencana": [
       "assets/audio/narration/vo-klaim-lencana.wav",
-      "assets/audio/narration/vo-klaim-lencana.mp3"
     ]
-  },
-
-  getDefaultSpeechText(voKey) {
-    const textMap = {
-      "SCR-001": "Selamat datang di Ekspedisi Puasa Sunah: Petualangan di Pulau Hikmah! Jelajahi lima zona penuh rahasia dan kumpulkan lima Lencana Pusaka!",
-      "cover-judul": "Selamat datang di Ekspedisi Puasa Sunah: Petualangan di Pulau Hikmah! Jelajahi lima zona penuh rahasia dan kumpulkan lima Lencana Pusaka!",
-
-      "SCR-002": "Assalamu'alaikum sahabat penjelajah! Aku Kaka, pemandumu di Pulau Hikmah yang penuh keajaiban ini! Sebelum perahu kita berlayar, tuliskan nama panggilan hebatmu di buku catatan ekspedisi ya!",
-      "salam-pembuka": "Assalamu'alaikum sahabat penjelajah! Aku Kaka, pemandumu di Pulau Hikmah yang penuh keajaiban ini! Sebelum perahu kita berlayar, tuliskan nama panggilan hebatmu di buku catatan ekspedisi ya!",
-
-      "cerita-1": "Selamat datang di Pulau Hikmah yang indah dan penuh keajaiban! Di pulau ini kita akan mempelajari indahnya amalan puasa sunah.",
-      "SCR-003-slide-1": "Selamat datang di Pulau Hikmah yang indah dan penuh keajaiban! Di pulau ini kita akan mempelajari indahnya amalan puasa sunah.",
-
-      "cerita-2": "Pulau ini menyimpan lima Lencana Pusaka tentang keutamaan dan ketentuan puasa sunah yang sangat dicintai oleh Nabi Muhammad saw.",
-      "SCR-003-slide-2": "Pulau ini menyimpan lima Lencana Pusaka tentang keutamaan dan ketentuan puasa sunah yang sangat dicintai oleh Nabi Muhammad saw.",
-
-      "cerita-3": "Kita akan menjelajahi Pantai Pengetahuan, Hutan Kalender, Gua Hadis, Desa Inspirasi, hingga Puncak Kebiasaan. Mari kita mulai petualangan ini!",
-      "SCR-003-slide-3": "Kita akan menjelajahi Pantai Pengetahuan, Hutan Kalender, Gua Hadis, Desa Inspirasi, hingga Puncak Kebiasaan. Mari kita mulai petualangan ini!",
-
-      "SCR-004": "Inilah Peta Jelajah Pulau Hikmah! Buka zona misimu atau buka ruang materi untuk memperdalam ilmumu!",
-
-      "SCR-005": "Mari pahami pengertian puasa sunah dan perbedaannya dengan puasa wajib Ramadan!",
-      "misi1-panduan": "Mari pahami pengertian puasa sunah dan perbedaannya dengan puasa wajib Ramadan!",
-
-      "SCR-006": "Pohon-pohon ini menyimpan jadwal delapan puasa sunah! Kerjakan tantangan kalender di samping ya!",
-
-      "SCR-007": "Cahaya lentera menyingkap kemudahan niat dan pintu surga Ar-Rayyan bagi orang yang berpuasa!",
-
-      "SCR-008": "Puasa melatih kita menjadi anak yang ikhlas, santun, dan peduli kepada sesama!",
-
-      "SCR-009": "Ini ujian terakhir dari seluruh perjalananmu! Jawab lima belas soal untuk membuktikan ilmumu!",
-
-      "SCR-010": "Alhamdulillah! Nilai dan pencapaianmu sangat membanggakan! Kamu adalah penjelajah sejati Pulau Hikmah!",
-
-      "SCR-011": "Setiap lencana adalah bukti penguasaan materi dan tekad beribadahmu!",
-
-      "SCR-012": "Sampai jumpa lagi sahabat penjelajah! Semoga berkah dan sukses selalu untukmu! Wassalamu'alaikum!",
-
-      "SCR-013": "Selamat datang di Ruang Materi! Pilih salah satu dari lima zona ekspedisi untuk mempelajari ilmu puasa sunah!",
-
-      "jawaban-benar": "Hebat sekali! Jawabanmu tepat!",
-      "klaim-lencana": "Alhamdulillah! Selamat, kamu berhasil meraih Lencana Pusaka!"
-    };
-    return textMap[voKey] || "";
   },
 
   init() {
@@ -232,7 +144,6 @@ window.MPI_AUDIO = {
 
       const bgmFiles = [
         "assets/audio/music/bgm-petualangan.wav",
-        "assets/audio/music/bgm-petualangan.mp3"
       ];
       let bgmIdx = 0;
       const tryBgm = () => {
@@ -258,150 +169,102 @@ window.MPI_AUDIO = {
     }
   },
 
-  // 1. Voice Over Pemutaran File MP3 Nyata + Auto Fallback ke Speech Synthesis
-  playVoiceOver(voKey, onEnd) {
+  // 1. Voice-over hanya menggunakan rekaman WAV yang tersedia.
+  _playRecordedVoice(voKey, onEnd, options = {}) {
     this.init();
     if (this.isMuted) return;
 
-    // Picu indikator suara berbicara Kaka (kecuali untuk narasi judul cover)
-    if (voKey !== "SCR-001" && voKey !== "cover-judul" && window.KAKA_ANIM) {
+    const done = typeof onEnd === "function" ? onEnd : null;
+    const stopAnimation = () => {
+      if (window.KAKA_ANIM) window.KAKA_ANIM.stopSpeaking();
+    };
+    const finish = () => {
+      this.pendingAutoplayKey = null;
+      this.pendingAutoplayEnd = null;
+      stopAnimation();
+      if (done) done();
+    };
+
+    if (options.animate !== false && voKey !== "SCR-001" && voKey !== "cover-judul" && window.KAKA_ANIM) {
       window.KAKA_ANIM.startSpeaking();
     }
 
-    const defaultText = this.getDefaultSpeechText(voKey);
     let sources = this.voMap[voKey] || [];
     if (!Array.isArray(sources)) sources = [sources];
+    sources = sources.filter(src => typeof src === "string" && /\.wav(?:$|\?)/i.test(src));
 
-    let currentSrcIdx = 0;
-    this.pendingAutoplayKey = null;
-    this.pendingAutoplayEnd = null;
+    if (!this.voiceAudio || sources.length === 0) {
+      console.error(`Rekaman WAV untuk voice-over "${voKey}" tidak tersedia.`);
+      finish();
+      return;
+    }
+
+    let index = 0;
+    let finished = false;
+    const complete = () => {
+      if (finished) return;
+      finished = true;
+      this.voiceAudio.onended = null;
+      this.voiceAudio.onerror = null;
+      finish();
+    };
 
     const tryNext = () => {
-      if (currentSrcIdx < sources.length && sources[currentSrcIdx]) {
-        const src = sources[currentSrcIdx++];
-        if (!this.voiceAudio) return;
-        this.voiceAudio.pause();
-        // Resolve relative to the published application URL (GitHub Pages safe).
+      if (finished) return;
+      if (index >= sources.length) {
+        console.error(`Semua rekaman WAV untuk "${voKey}" gagal dimuat atau diputar.`);
+        complete();
+        return;
+      }
+
+      const src = sources[index++];
+      this.voiceAudio.pause();
+      this.voiceAudio.onended = complete;
+      this.voiceAudio.onerror = () => {
+        console.warn(`Gagal memuat rekaman voice-over: ${src}`);
+        tryNext();
+      };
+
+      try {
         this.voiceAudio.src = new URL(src, document.baseURI).href;
         this.voiceAudio.currentTime = 0;
-
-        this.voiceAudio.onended = () => {
-          if (window.KAKA_ANIM) window.KAKA_ANIM.stopSpeaking();
-          if (typeof onEnd === "function") onEnd();
-        };
-
-        this.voiceAudio.onerror = () => {
-          tryNext();
-        };
-
         const playPromise = this.voiceAudio.play();
-        if (playPromise !== undefined) {
-          playPromise.catch(e => {
-            if (e && e.name === "NotAllowedError") {
+        if (playPromise && typeof playPromise.then === "function") {
+          playPromise.catch(error => {
+            if (finished) return;
+            if (error && error.name === "NotAllowedError") {
               this.pendingAutoplayKey = voKey;
-              this.pendingAutoplayEnd = onEnd;
-            } else {
-              tryNext();
+              this.pendingAutoplayEnd = done;
+              stopAnimation();
+              return;
             }
+            console.warn(`Pemutaran rekaman "${src}" gagal:`, error);
+            tryNext();
           });
         }
-      } else {
-        // Cover wajib menggunakan voice over rekaman sendiri.
-        // Jangan menggantinya dengan Google/Web Speech TTS jika file cover gagal dimuat.
-        if (voKey === "SCR-001" || voKey === "cover-judul" || voKey === "vo-01-cover") {
-          console.error("Voice over cover gagal dimuat. Periksa assets/audio/narration/vo-01-cover.wav");
-          if (window.KAKA_ANIM) window.KAKA_ANIM.stopSpeaking();
-          if (typeof onEnd === "function") onEnd();
-          return;
-        }
-
-        // Untuk layar lain, fallback TTS tetap tersedia.
-        if (defaultText) {
-          this.speak(defaultText, onEnd);
-        } else {
-          if (window.KAKA_ANIM) window.KAKA_ANIM.stopSpeaking();
-          if (typeof onEnd === "function") onEnd();
-        }
+      } catch (error) {
+        console.warn(`Audio "${src}" tidak dapat diputar:`, error);
+        tryNext();
       }
     };
 
     tryNext();
   },
 
-  // Narasi Khusus Cerita Pembuka (Autoplay MP3 atau Suara Narasi Natural)
+  playVoiceOver(voKey, onEnd) {
+    this._playRecordedVoice(voKey, onEnd);
+  },
+
+  // Narasi cerita juga wajib berasal dari rekaman WAV; tidak ada fallback suara sintetis.
   playStoryNarration(voKey, storyText, onEnd) {
-    this.init();
-    if (this.isMuted) return;
-
-    let sources = this.voMap[voKey] || [];
-    if (!Array.isArray(sources)) sources = [sources];
-
-    let currentSrcIdx = 0;
-
-    const tryNext = () => {
-      if (currentSrcIdx < sources.length && sources[currentSrcIdx]) {
-        const src = sources[currentSrcIdx++];
-        if (!this.voiceAudio) return;
-        this.voiceAudio.pause();
-        // Resolve relative to the published application URL (GitHub Pages safe).
-        this.voiceAudio.src = new URL(src, document.baseURI).href;
-        this.voiceAudio.currentTime = 0;
-
-        this.voiceAudio.onended = () => {
-          if (typeof onEnd === "function") onEnd();
-        };
-
-        this.voiceAudio.onerror = () => {
-          tryNext();
-        };
-
-        this.voiceAudio.play().catch(e => {
-          tryNext();
-        });
-      } else {
-        this.speak(storyText, onEnd);
-      }
-    };
-
-    tryNext();
+    this._playRecordedVoice(voKey, onEnd);
   },
 
-  // 2. Narasi Teks dengan Suara Indonesia (Web Speech API) + Lip-Sync
+  // API kompatibilitas untuk pemanggil lama: teks tidak disintesis.
   speak(text, onEnd) {
-    this.init();
-    if (this.isMuted) return;
-
-    // Nyalakan animasi Kaka berbicara
-    if (window.KAKA_ANIM) {
-      window.KAKA_ANIM.startSpeaking();
-    }
-
-    if (window.speechSynthesis) {
-      window.speechSynthesis.cancel();
-      const utt = new SpeechSynthesisUtterance(text);
-      utt.lang = "id-ID";
-      utt.rate = 1.0;
-      utt.pitch = 1.2; // Suara anak ceria
-
-      const voices = window.speechSynthesis.getVoices();
-      const idVoice = voices.find(v => v.lang.includes("id") || v.lang.includes("ID"));
-      if (idVoice) utt.voice = idVoice;
-
-      utt.onend = () => {
-        if (window.KAKA_ANIM) window.KAKA_ANIM.stopSpeaking();
-        if (typeof onEnd === "function") onEnd();
-      };
-
-      utt.onerror = () => {
-        if (window.KAKA_ANIM) window.KAKA_ANIM.stopSpeaking();
-      };
-
-      window.speechSynthesis.speak(utt);
-    } else {
-      setTimeout(() => {
-        if (window.KAKA_ANIM) window.KAKA_ANIM.stopSpeaking();
-      }, 3000);
-    }
+    console.warn("Pemutaran teks sintetis dinonaktifkan. Gunakan voice-over WAV yang tersedia.");
+    if (window.KAKA_ANIM) window.KAKA_ANIM.stopSpeaking();
+    if (typeof onEnd === "function") onEnd();
   },
 
   resumePendingVoice() {
@@ -426,7 +289,6 @@ window.MPI_AUDIO = {
     this.pendingAutoplayKey = null;
     this.pendingAutoplayEnd = null;
     if (this.voiceAudio) this.voiceAudio.pause();
-    if (window.speechSynthesis) window.speechSynthesis.cancel();
     if (window.KAKA_ANIM) window.KAKA_ANIM.stopSpeaking();
   },
 

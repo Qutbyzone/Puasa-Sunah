@@ -13,7 +13,7 @@ window.MPI_MATERI = {
       title: "Pantai Pengetahuan",
       subtitle: "Hakikat & Perbedaan Puasa",
       icon: "🏖️",
-      bgImage: "assets/backgrounds/bg-pantai.png",
+      bgImage: "assets/backgrounds/bg-pantai.jpg",
       kakaGreeting: "Di Pantai Pengetahuan, kita belajar arti puasa secara bahasa dan syariat, serta perbedaan puasa wajib dan sunah!"
     },
     {
@@ -21,7 +21,7 @@ window.MPI_MATERI = {
       title: "Hutan Kalender",
       subtitle: "8 Jenis Puasa Sunah",
       icon: "🌴",
-      bgImage: "assets/backgrounds/bg-hutan.png",
+      bgImage: "assets/backgrounds/bg-hutan.jpg",
       kakaGreeting: "Pohon-pohon Hutan Kalender menyimpan jadwal 8 puasa sunah yang diajarkan Rasulullah saw. Mari pelajari satu per satu!"
     },
     {
@@ -29,7 +29,7 @@ window.MPI_MATERI = {
       title: "Gua Hadis",
       subtitle: "Ketentuan, Niat & Keutamaan",
       icon: "🕯️",
-      bgImage: "assets/backgrounds/bg-gua.png",
+      bgImage: "assets/backgrounds/bg-gua.jpg",
       kakaGreeting: "Cahaya lentera Gua Hadis menyingkap kemudahan niat puasa sunah dan kemuliaan pintu surga Ar-Rayyan!"
     },
     {
@@ -37,7 +37,7 @@ window.MPI_MATERI = {
       title: "Desa Inspirasi",
       subtitle: "Nilai Sikap, Toleransi & Pengamalan",
       icon: "🏡",
-      bgImage: "assets/backgrounds/bg-desa.png",
+      bgImage: "assets/backgrounds/bg-desa.jpg",
       kakaGreeting: "Warga Desa Inspirasi mengajarkan kita berpuasa dengan ikhlas, tidak pamer (riya'), dan menghargai teman!"
     },
     {
@@ -45,7 +45,7 @@ window.MPI_MATERI = {
       title: "Puncak Kebiasaan",
       subtitle: "Rangkuman Hikmah & Doa Sunah",
       icon: "👑",
-      bgImage: "assets/backgrounds/bg-puncak.png",
+      bgImage: "assets/backgrounds/bg-puncak.jpg",
       kakaGreeting: "Alhamdulillah! Ini rangkuman seluruh mutiara hikmah puasa sunah beserta doa berbuka sesuai ajaran Rasulullah saw.!"
     }
   ],
@@ -239,7 +239,7 @@ window.MPI_MATERI = {
         <p class="materi-subheading">Ikhlas tanpa riya', menghargai sesama tanpa memaksa, dan mengamalkan sesuai kemampuan.</p>
       </div>
 
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 20px;">
+      <div class="desa-values-grid">
         ${data.values.map(v => `
           <div class="desa-value-card">
             <h4>${v.title}</h4>
