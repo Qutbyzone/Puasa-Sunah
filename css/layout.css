@@ -1,9 +1,9 @@
 /**
  * EKSPEDISI PUASA SUNAH – Petualangan di Pulau Hikmah
- * CSS Layout: Stage 16:9, Header, & Struktur Layar (layout.css)
+ * CSS Layout: Adaptive Fullscreen Stage, Header, & Struktur Layar (layout.css)
  */
 
-/* Kontainer Utama 16:9 */
+/* Kontainer utama: memenuhi viewport perangkat */
 #app-viewport {
   position: fixed;
   inset: 0;
@@ -23,7 +23,7 @@
   left: 50%;
   width: 1280px;
   height: 720px;
-  transform: translate(-50%, -50%) scale(var(--stage-scale, 1));
+  transform: translate(-50%, -50%) scale(var(--stage-scale-x, 1), var(--stage-scale-y, 1));
   transform-origin: center center;
   box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
   overflow: hidden;

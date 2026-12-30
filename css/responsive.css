@@ -1,12 +1,9 @@
 /**
  * EKSPEDISI PUASA SUNAH – Petualangan di Pulau Hikmah
- * CSS Responsif: Sistem Fixed Design Canvas 16:9 & Uniform Scaling (responsive.css)
- * 
- * Prinsip Utama:
- * 1. Mempertahankan 100% rasio 16:9 dan tata letak asli pada semua perangkat.
- * 2. Tidak melakukan reflow, penyusunan ulang elemen, atau pengubahan komposisi visual.
- * 3. Ruang sisa di luar rasio 16:9 menjadi area letterboxing (pillarbox/letterbox).
- * 4. Menyediakan banner petunjuk rotasi perangkat di area letterbox layar HP portrait.
+ * CSS Responsif: Adaptive Fullscreen (responsive.css)
+ *
+ * Landscape memenuhi viewport melalui scaling adaptif.
+ * Portrait mempertahankan kanvas landscape 16:9 dan menampilkan petunjuk rotasi.
  */
 
 /* 1. Petunjuk Rotasi Layar HP Portrait (Hanya tampil di ruang letterbox saat posisi tegak) */
