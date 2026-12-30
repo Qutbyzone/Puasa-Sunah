@@ -1,0 +1,361 @@
+/**
+ * EKSPEDISI PUASA SUNAH – Peningkatan keterbacaan panel transparan
+ * Dimuat paling akhir agar warna teks tetap kontras di atas background yang beragam.
+ * Tidak mengubah struktur DOM, event, navigasi, atau logika audio.
+ */
+
+/* Header materi pada seluruh zona */
+.main-content-panel:not(.story-content-panel) .materi-section-header {
+  position: relative;
+  padding: 12px 16px 14px;
+  margin: -2px -2px 18px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.10);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+
+.main-content-panel:not(.story-content-panel) .materi-section-header .materi-badge {
+  color: #ffffff !important;
+  background: #174b46 !important;
+  border: 1px solid #0d3935;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
+}
+
+.main-content-panel:not(.story-content-panel) .materi-section-header .materi-heading {
+  color: #102a43 !important;
+  font-weight: 850 !important;
+  line-height: 1.3;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.98),
+               0 0 8px rgba(255, 255, 255, 0.92);
+}
+
+.main-content-panel:not(.story-content-panel) .materi-section-header .materi-subheading {
+  color: #243b53 !important;
+  font-weight: 600 !important;
+  line-height: 1.5;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.98),
+               0 0 7px rgba(255, 255, 255, 0.95);
+}
+
+/* Kartu nilai pada Zona 4: latar tipis agar deskripsi tidak bercampur dengan foto */
+.main-content-panel:not(.story-content-panel) .desa-value-card {
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.main-content-panel:not(.story-content-panel) .desa-value-card h4,
+.main-content-panel:not(.story-content-panel) .desa-value-card .value-desc,
+.main-content-panel:not(.story-content-panel) .desa-value-card .value-example {
+  color: #172b3a !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.main-content-panel:not(.story-content-panel) .desa-value-card h4 {
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.main-content-panel:not(.story-content-panel) .desa-value-card .value-desc,
+.main-content-panel:not(.story-content-panel) .desa-value-card .value-example {
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+/* Hormati preferensi pengguna yang mengurangi animasi; tidak menambah animasi baru. */
+
+/* =========================================================
+   TEMA KONTRAS TINGGI: MIDNIGHT NAVY – CLEAN WHITE – GOLD
+   Berlaku konsisten pada seluruh zona materi.
+   Warna hijau tetap dipertahankan hanya untuk elemen navigasi/
+   tombol yang memang memakai identitas visual aplikasi.
+   ========================================================= */
+
+:root {
+  --reading-title: #10243A;
+  --reading-body: #172B3A;
+  --reading-secondary: #334155;
+  --reading-gold: #D6A83E;
+  --reading-surface: rgba(255, 255, 255, 0.94);
+  --reading-surface-soft: rgba(255, 255, 255, 0.88);
+}
+
+/* Panel luar tetap memperlihatkan ilustrasi, tetapi tidak terlalu tembus */
+.main-content-panel:not(.story-content-panel) {
+  background: rgba(255, 255, 255, 0.68) !important;
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+  color: var(--reading-body);
+}
+
+/* Bidang judul diberi alas hampir putih agar tidak bercampur dengan gambar */
+.main-content-panel:not(.story-content-panel) .materi-section-header {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 1px solid rgba(214, 168, 62, 0.48);
+  box-shadow: 0 3px 12px rgba(16, 36, 58, 0.12);
+}
+
+.main-content-panel:not(.story-content-panel) .materi-section-header .materi-heading {
+  color: var(--reading-title) !important;
+  text-shadow: none !important;
+  font-weight: 850 !important;
+}
+
+.main-content-panel:not(.story-content-panel) .materi-section-header .materi-subheading {
+  color: var(--reading-body) !important;
+  text-shadow: none !important;
+  font-weight: 600 !important;
+}
+
+/* Kartu bacaan semua zona: permukaan putih bersih dan teks navy */
+.main-content-panel:not(.story-content-panel) .materi-tab-content-area,
+.main-content-panel:not(.story-content-panel) .puasa-card,
+.main-content-panel:not(.story-content-panel) .gua-topic-card,
+.main-content-panel:not(.story-content-panel) .hadis-quote-box,
+.main-content-panel:not(.story-content-panel) .desa-value-card,
+.main-content-panel:not(.story-content-panel) .highlight-box {
+  background-color: var(--reading-surface) !important;
+  color: var(--reading-body) !important;
+  border-color: rgba(214, 168, 62, 0.48);
+  box-shadow: 0 3px 12px rgba(16, 36, 58, 0.10);
+}
+
+.main-content-panel:not(.story-content-panel) .puasa-card h1,
+.main-content-panel:not(.story-content-panel) .puasa-card h2,
+.main-content-panel:not(.story-content-panel) .puasa-card h3,
+.main-content-panel:not(.story-content-panel) .puasa-card h4,
+.main-content-panel:not(.story-content-panel) .gua-topic-card h1,
+.main-content-panel:not(.story-content-panel) .gua-topic-card h2,
+.main-content-panel:not(.story-content-panel) .gua-topic-card h3,
+.main-content-panel:not(.story-content-panel) .gua-topic-card h4,
+.main-content-panel:not(.story-content-panel) .desa-value-card h1,
+.main-content-panel:not(.story-content-panel) .desa-value-card h2,
+.main-content-panel:not(.story-content-panel) .desa-value-card h3,
+.main-content-panel:not(.story-content-panel) .desa-value-card h4,
+.main-content-panel:not(.story-content-panel) .highlight-box h1,
+.main-content-panel:not(.story-content-panel) .highlight-box h2,
+.main-content-panel:not(.story-content-panel) .highlight-box h3,
+.main-content-panel:not(.story-content-panel) .highlight-box h4 {
+  color: var(--reading-title) !important;
+  text-shadow: none !important;
+  font-weight: 800;
+}
+
+.main-content-panel:not(.story-content-panel) .puasa-card p,
+.main-content-panel:not(.story-content-panel) .puasa-card div,
+.main-content-panel:not(.story-content-panel) .gua-topic-card p,
+.main-content-panel:not(.story-content-panel) .gua-topic-card div,
+.main-content-panel:not(.story-content-panel) .desa-value-card p,
+.main-content-panel:not(.story-content-panel) .desa-value-card div,
+.main-content-panel:not(.story-content-panel) .highlight-box p,
+.main-content-panel:not(.story-content-panel) .highlight-box li,
+.main-content-panel:not(.story-content-panel) .materi-tab-content-area p,
+.main-content-panel:not(.story-content-panel) .materi-tab-content-area li {
+  color: var(--reading-body) !important;
+  text-shadow: none !important;
+  line-height: 1.62;
+}
+
+.main-content-panel:not(.story-content-panel) .materi-tab-content-area h1,
+.main-content-panel:not(.story-content-panel) .materi-tab-content-area h2,
+.main-content-panel:not(.story-content-panel) .materi-tab-content-area h3,
+.main-content-panel:not(.story-content-panel) .materi-tab-content-area h4,
+.main-content-panel:not(.story-content-panel) .materi-tab-content-area strong,
+.main-content-panel:not(.story-content-panel) .puasa-card strong,
+.main-content-panel:not(.story-content-panel) .gua-topic-card strong,
+.main-content-panel:not(.story-content-panel) .desa-value-card strong,
+.main-content-panel:not(.story-content-panel) .highlight-box strong {
+  color: var(--reading-title) !important;
+}
+
+/* Teks hadis: tetap gelap dan jelas, tanpa mengubah tombol atau navigasi */
+.main-content-panel:not(.story-content-panel) .hadis-quote-box p,
+.main-content-panel:not(.story-content-panel) .hadis-quote-box span,
+.main-content-panel:not(.story-content-panel) .hadis-quote-box h4 {
+  color: var(--reading-body) !important;
+  text-shadow: none !important;
+}
+
+.main-content-panel:not(.story-content-panel) .hadis-quote-box h4 {
+  color: var(--reading-title) !important;
+}
+
+/* Label zona tetap memakai identitas hijau, tetapi huruf putih */
+.main-content-panel:not(.story-content-panel) .materi-section-header .materi-badge {
+  color: #FFFFFF !important;
+  background: #17324D !important;
+  border-color: #10243A !important;
+}
+
+/* =========================================================
+   PATCH AUDIT: KONSISTENSI TEMA NAVY-EMAS & ZONA 3 GUA HADIS
+   ========================================================= */
+
+/* Komponen materi lama yang sebelumnya masih mewarisi warna hijau/abu. */
+.main-content-panel:not(.story-content-panel) .materi-card,
+.main-content-panel:not(.story-content-panel) .formula-item,
+.main-content-panel:not(.story-content-panel) .principle-card,
+.main-content-panel:not(.story-content-panel) .fadhilah-item {
+  color: #172B3A !important;
+  border-radius: 14px !important;
+  box-sizing: border-box;
+}
+
+.main-content-panel:not(.story-content-panel) .materi-card h1,
+.main-content-panel:not(.story-content-panel) .materi-card h2,
+.main-content-panel:not(.story-content-panel) .materi-card h3,
+.main-content-panel:not(.story-content-panel) .materi-card h4,
+.main-content-panel:not(.story-content-panel) .formula-item h1,
+.main-content-panel:not(.story-content-panel) .formula-item h2,
+.main-content-panel:not(.story-content-panel) .formula-item h3,
+.main-content-panel:not(.story-content-panel) .formula-item h4,
+.main-content-panel:not(.story-content-panel) .principle-card h4,
+.main-content-panel:not(.story-content-panel) .fadhilah-item h5 {
+  color: #10243A !important;
+  text-shadow: none !important;
+}
+
+.main-content-panel:not(.story-content-panel) .materi-card p,
+.main-content-panel:not(.story-content-panel) .materi-card li,
+.main-content-panel:not(.story-content-panel) .formula-item p,
+.main-content-panel:not(.story-content-panel) .formula-item li,
+.main-content-panel:not(.story-content-panel) .principle-card p,
+.main-content-panel:not(.story-content-panel) .fadhilah-item p,
+.main-content-panel:not(.story-content-panel) .hadis-source {
+  color: #172B3A !important;
+  text-shadow: none !important;
+  line-height: 1.6;
+}
+
+.main-content-panel:not(.story-content-panel) .materi-table th {
+  background: #E8EEF4 !important;
+  color: #10243A !important;
+}
+.main-content-panel:not(.story-content-panel) .materi-table td {
+  background: rgba(255,255,255,.96) !important;
+  color: #172B3A !important;
+}
+.main-content-panel:not(.story-content-panel) .materi-table th,
+.main-content-panel:not(.story-content-panel) .materi-table td {
+  border-color: #CBD5E1 !important;
+}
+
+/* Zona 3: kedua panel topik memakai sudut membulat dan tidak membiarkan
+   teks/ikon/grid anak meluber keluar dari bidang panel. */
+.main-content-panel:not(.story-content-panel) .gua-topics-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.main-content-panel:not(.story-content-panel) .gua-topic-card {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0 !important;
+  padding: 18px 20px;
+  border: 1px solid rgba(214, 168, 62, .55);
+  border-radius: 16px !important;
+  background: rgba(255,255,255,.96) !important;
+  color: #172B3A !important;
+  box-shadow: 0 4px 14px rgba(16,36,58,.10);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.main-content-panel:not(.story-content-panel) .gua-topic-card h4 {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 0 0 12px;
+  color: #10243A !important;
+  font-weight: 800;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.main-content-panel:not(.story-content-panel) .gua-topic-card .topic-content,
+.main-content-panel:not(.story-content-panel) .gua-topic-card .topic-content p,
+.main-content-panel:not(.story-content-panel) .gua-topic-card .topic-content li {
+  min-width: 0;
+  color: #172B3A !important;
+  line-height: 1.62;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.main-content-panel:not(.story-content-panel) .gua-topic-card .topic-content ul {
+  padding-left: 22px;
+  margin: 10px 0;
+}
+
+.main-content-panel:not(.story-content-panel) .gua-topic-card .fadhilah-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.main-content-panel:not(.story-content-panel) .gua-topic-card .fadhilah-item {
+  min-width: 0;
+  max-width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #D8E0E8;
+  border-radius: 12px !important;
+  background: #F7F9FC !important;
+  color: #172B3A !important;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+.main-content-panel:not(.story-content-panel) .gua-topic-card .fadhilah-item h5 {
+  margin: 5px 0 7px;
+  color: #10243A !important;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.main-content-panel:not(.story-content-panel) .gua-topic-card .fadhilah-item p {
+  margin: 0;
+  color: #172B3A !important;
+  line-height: 1.55;
+}
+
+.main-content-panel:not(.story-content-panel) .gua-topic-card .f-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #D6A83E;
+  color: #10243A !important;
+  font-weight: 800;
+}
+
+.main-content-panel:not(.story-content-panel) .hadis-quote-box {
+  border-radius: 16px !important;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+@media (max-width: 700px) {
+  .main-content-panel:not(.story-content-panel) .gua-topic-card .fadhilah-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

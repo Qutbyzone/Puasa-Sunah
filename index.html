@@ -1,9 +1,13 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ekspedisi Puasa Sunah – Petualangan di Pulau Hikmah</title>
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/images/favicon.png">
+  <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+  <link rel="apple-touch-icon" href="assets/images/favicon.png">
+  <meta name="theme-color" content="#2196F3">
 
   <!-- Modular Stylesheets (100% Offline & Bebas CDN) -->
   <link rel="stylesheet" href="css/main.css">
@@ -12,6 +16,7 @@
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/kaka-live.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/readability.css">
 
   <!-- Universal Image Fallback System (Dukungan Otomatis PNG, JPG, JPEG) -->
   <script src="js/image-fallback.js"></script>
@@ -28,7 +33,7 @@
 <!-- LAYAR 01: COVER PEMBUKA (SCR-001)           -->
 <!-- ========================================== -->
 <section class="screen-view active" id="SCR-001" style="background-image: url('assets/backgrounds/bg-cover.jpg');">
-  <audio id="cover-voice-player" src="assets/audio/narration/vo-01-cover.wav" autoplay preload="auto"></audio>
+  <audio id="cover-voice-player" src="assets/audio/narration/vo-01-cover.wav" preload="auto"></audio>
 
   <div class="screen-body cover-screen-body">
 
@@ -722,6 +727,11 @@
       <!-- ======================================================== -->
       <!-- TOMBOL FULLSCREEN GLOBAL (POJOK KANAN BAWAH SEMUA HALAMAN)-->
       <!-- ======================================================== -->
+      <button id="global-bgm-btn" class="global-bgm-fab" type="button" title="Matikan musik latar" aria-label="Matikan musik latar" aria-pressed="true">
+        <span class="bgm-icon bgm-icon-on" aria-hidden="true">♫</span>
+        <span class="bgm-icon bgm-icon-off" aria-hidden="true" style="display:none">🔇</span>
+      </button>
+
       <button id="global-fullscreen-btn" class="global-fullscreen-fab" title="Layar Penuh (Fullscreen)" aria-label="Layar Penuh (Fullscreen)">
         <span class="fs-icon fs-icon-expand">⛶</span>
         <span class="fs-icon fs-icon-compress" style="display: none;">🗗</span>

@@ -12,52 +12,32 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   window.MPI_AUDIO.init();
+  window.MPI_AUDIO.updateBGMButton();
+
+  const globalBgmBtn = document.getElementById("global-bgm-btn");
+  if (globalBgmBtn) {
+    globalBgmBtn.addEventListener("click", () => {
+      window.MPI_AUDIO.playClick();
+      window.MPI_AUDIO.toggleBGM();
+    });
+  }
 
   // 2. Navigasi Awal ke Cover
   window.MPI_NAV.init();
 
-  // Pemicu Autoplay Voice Over Cover (vo-01-cover.wav) Langsung & Otomatis
-  const autoPlayCover = () => {
+  // Voice over cover dipanggil satu kali oleh MPI_NAV.onScreenEnter().
+  // Jika autoplay diblokir browser, lanjutkan setelah interaksi pengguna yang aman.
+  const resumeCoverVoiceAfterGesture = (event) => {
     if (window.MPI_NAV.currentScreen !== "SCR-001") return;
-    window.MPI_AUDIO.playVoiceOver("SCR-001");
+    const startButton = event.target && event.target.closest
+      ? event.target.closest("#cover-start-btn")
+      : null;
+    if (startButton) return; // Jangan memulai suara sesaat sebelum pindah layar.
+    window.MPI_AUDIO.resumePendingVoice();
   };
-
-  // Jalankan seketika saat aplikasi dimuat
-  autoPlayCover();
-
-  // Polling percobaan pemutaran otomatis setiap 250ms jika peramban sempat menahan stream awal
-  let coverAttempts = 0;
-  const coverAudioPoller = setInterval(() => {
-    coverAttempts++;
-    if (window.MPI_NAV.currentScreen !== "SCR-001" || coverAttempts > 20) {
-      clearInterval(coverAudioPoller);
-      return;
-    }
-    const va = window.MPI_AUDIO.voiceAudio;
-    if (va && va.paused) {
-      va.play().then(() => clearInterval(coverAudioPoller)).catch(() => {});
-    } else if (va && !va.paused) {
-      clearInterval(coverAudioPoller);
-    }
-  }, 250);
-
-  // Sensor kehadiran pasif (saat jendela mendapatkan fokus atau kursor bergerak di layar)
-  const onUserPresence = () => {
-    if (window.MPI_NAV.currentScreen === "SCR-001") {
-      const va = window.MPI_AUDIO.voiceAudio;
-      if (va && va.paused) {
-        va.play().catch(() => {});
-      }
-    }
-    window.removeEventListener("mousemove", onUserPresence);
-    window.removeEventListener("pointermove", onUserPresence);
-    window.removeEventListener("focus", onUserPresence);
-    window.removeEventListener("mouseenter", onUserPresence);
-  };
-  window.addEventListener("mousemove", onUserPresence, { passive: true });
-  window.addEventListener("pointermove", onUserPresence, { passive: true });
-  window.addEventListener("focus", onUserPresence);
-  window.addEventListener("mouseenter", onUserPresence);
+  ["pointerdown", "keydown", "touchstart"].forEach((eventName) => {
+    document.addEventListener(eventName, resumeCoverVoiceAfterGesture, { capture: true, passive: eventName === "touchstart" });
+  });
 
   // 3. EVENT LISTENERS: COVER (MULAI PERMAINAN)
   const startBtn = document.getElementById("cover-start-btn");

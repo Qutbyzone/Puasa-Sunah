@@ -96,7 +96,8 @@ EKSPEDISI_PUASA_SUNAH/
 │   ├── objects/                # Elemen dekoratif
 │   ├── ui/                     # Aset antarmuka
 │   └── audio/                  # Aset audio
-
+└── docs/                       # Dokumentasi pendukung proyek
+```
 
 *Catatan: Daftar di atas merupakan gambaran struktur proyek. Nama folder atau berkas dapat berbeda mengikuti paket aplikasi yang dibagikan.*
 

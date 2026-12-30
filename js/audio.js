@@ -11,6 +11,10 @@ window.MPI_AUDIO = {
   isMuted: false,
   volume: 0.6,
   isBgmPlaying: false,
+  bgmEnabled: true,
+  _bgmPreferenceLoaded: false,
+  pendingAutoplayKey: null,
+  pendingAutoplayEnd: null,
 
   // DAFTAR FILE VOICE OVER (MENDUKUNG FORMAT WAV MAUPUN MP3)
   // Lokasi folder: assets/audio/narration/
@@ -209,6 +213,18 @@ window.MPI_AUDIO = {
   },
 
   init() {
+    if (!this._bgmPreferenceLoaded) {
+      try {
+        const saved = window.MPI_STORAGE && window.MPI_STORAGE.load();
+        if (saved && saved.audioSettings && typeof saved.audioSettings.bgmEnabled === "boolean") {
+          this.bgmEnabled = saved.audioSettings.bgmEnabled;
+        }
+      } catch (e) {
+        console.warn("Preferensi musik latar tidak dapat dibaca; menggunakan pengaturan bawaan.", e);
+      }
+      this._bgmPreferenceLoaded = true;
+    }
+
     if (!this.bgmAudio) {
       this.bgmAudio = new Audio();
       this.bgmAudio.loop = true;
@@ -257,13 +273,16 @@ window.MPI_AUDIO = {
     if (!Array.isArray(sources)) sources = [sources];
 
     let currentSrcIdx = 0;
+    this.pendingAutoplayKey = null;
+    this.pendingAutoplayEnd = null;
 
     const tryNext = () => {
       if (currentSrcIdx < sources.length && sources[currentSrcIdx]) {
         const src = sources[currentSrcIdx++];
         if (!this.voiceAudio) return;
         this.voiceAudio.pause();
-        this.voiceAudio.src = src;
+        // Resolve relative to the published application URL (GitHub Pages safe).
+        this.voiceAudio.src = new URL(src, document.baseURI).href;
         this.voiceAudio.currentTime = 0;
 
         this.voiceAudio.onended = () => {
@@ -287,7 +306,16 @@ window.MPI_AUDIO = {
           });
         }
       } else {
-        // Jika file audio belum ditambahkan, otomatis fallback bacakan teks suara natural
+        // Cover wajib menggunakan voice over rekaman sendiri.
+        // Jangan menggantinya dengan Google/Web Speech TTS jika file cover gagal dimuat.
+        if (voKey === "SCR-001" || voKey === "cover-judul" || voKey === "vo-01-cover") {
+          console.error("Voice over cover gagal dimuat. Periksa assets/audio/narration/vo-01-cover.wav");
+          if (window.KAKA_ANIM) window.KAKA_ANIM.stopSpeaking();
+          if (typeof onEnd === "function") onEnd();
+          return;
+        }
+
+        // Untuk layar lain, fallback TTS tetap tersedia.
         if (defaultText) {
           this.speak(defaultText, onEnd);
         } else {
@@ -315,7 +343,8 @@ window.MPI_AUDIO = {
         const src = sources[currentSrcIdx++];
         if (!this.voiceAudio) return;
         this.voiceAudio.pause();
-        this.voiceAudio.src = src;
+        // Resolve relative to the published application URL (GitHub Pages safe).
+        this.voiceAudio.src = new URL(src, document.baseURI).href;
         this.voiceAudio.currentTime = 0;
 
         this.voiceAudio.onended = () => {
@@ -375,7 +404,27 @@ window.MPI_AUDIO = {
     }
   },
 
+  resumePendingVoice() {
+    if (!this.pendingAutoplayKey || !this.voiceAudio || !this.voiceAudio.paused) return Promise.resolve(false);
+    const pendingKey = this.pendingAutoplayKey;
+    const playPromise = this.voiceAudio.play();
+    if (!playPromise || typeof playPromise.then !== "function") {
+      this.pendingAutoplayKey = null;
+      this.pendingAutoplayEnd = null;
+      return Promise.resolve(true);
+    }
+    return playPromise.then(() => {
+      if (this.pendingAutoplayKey === pendingKey) {
+        this.pendingAutoplayKey = null;
+        this.pendingAutoplayEnd = null;
+      }
+      return true;
+    }).catch(() => false);
+  },
+
   stopSpeak() {
+    this.pendingAutoplayKey = null;
+    this.pendingAutoplayEnd = null;
     if (this.voiceAudio) this.voiceAudio.pause();
     if (window.speechSynthesis) window.speechSynthesis.cancel();
     if (window.KAKA_ANIM) window.KAKA_ANIM.stopSpeaking();
@@ -384,25 +433,71 @@ window.MPI_AUDIO = {
   // 3. Musik Latar Belakang (BGM)
   toggleBGM() {
     this.init();
-    if (this.isBgmPlaying) {
-      this.stopBGM();
-      return false;
-    } else {
+    this.bgmEnabled = !this.bgmEnabled;
+    this.saveBGMPreference();
+    if (this.bgmEnabled) {
       this.startBGM();
-      return true;
+    } else {
+      this.stopBGM();
     }
+    this.updateBGMButton();
+    return this.bgmEnabled;
+  },
+
+  saveBGMPreference() {
+    try {
+      if (window.MPI_STORAGE) {
+        const state = window.MPI_STORAGE.load();
+        state.audioSettings = state.audioSettings || {};
+        state.audioSettings.bgmEnabled = this.bgmEnabled;
+        window.MPI_STORAGE.save(state);
+      }
+    } catch (e) {
+      console.warn("Preferensi musik latar tidak dapat disimpan.", e);
+    }
+  },
+
+  updateBGMButton() {
+    const btn = document.getElementById("global-bgm-btn");
+    if (!btn) return;
+    const onIcon = btn.querySelector(".bgm-icon-on");
+    const offIcon = btn.querySelector(".bgm-icon-off");
+    if (onIcon) onIcon.style.display = this.bgmEnabled ? "inline" : "none";
+    if (offIcon) offIcon.style.display = this.bgmEnabled ? "none" : "inline";
+    btn.classList.toggle("is-off", !this.bgmEnabled);
+    btn.title = this.bgmEnabled ? "Matikan musik latar" : "Nyalakan musik latar";
+    btn.setAttribute("aria-label", btn.title);
+    btn.setAttribute("aria-pressed", String(this.bgmEnabled));
   },
 
   startBGM() {
     this.init();
-    if (this.isMuted || !this.bgmAudio) return;
-    this.isBgmPlaying = true;
-    this.bgmAudio.play().catch(e => console.log("BGM autoplay note:", e));
+    if (this.isMuted || !this.bgmEnabled || !this.bgmAudio) {
+      this.isBgmPlaying = false;
+      this.updateBGMButton();
+      return;
+    }
+    const playPromise = this.bgmAudio.play();
+    if (playPromise && typeof playPromise.then === "function") {
+      playPromise.then(() => {
+        this.isBgmPlaying = true;
+        this.updateBGMButton();
+      }).catch(e => {
+        this.isBgmPlaying = false;
+        console.log("BGM menunggu interaksi pengguna:", e);
+      });
+    } else {
+      this.isBgmPlaying = true;
+    }
+    this.updateBGMButton();
   },
 
   stopBGM() {
     this.isBgmPlaying = false;
-    if (this.bgmAudio) this.bgmAudio.pause();
+    if (this.bgmAudio) {
+      this.bgmAudio.pause();
+      // Jangan reset currentTime: saat dinyalakan kembali musik melanjutkan dari posisi terakhir.
+    }
   },
 
   toggleMute() {
