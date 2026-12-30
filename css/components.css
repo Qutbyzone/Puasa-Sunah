@@ -1215,3 +1215,44 @@
   #locked-zone-modal p { font-size: 12px; margin-bottom: 12px; }
   #locked-zone-modal .locked-zone-close { min-height: 35px; font-size: 12px; padding: 7px 16px; }
 }
+
+
+/* Modal konfirmasi mulai ulang: mengikuti tampilan modal zona terkunci */
+#restart-confirm-modal.locked-zone-modal[hidden] { display: none !important; }
+#restart-confirm-modal.locked-zone-modal {
+  position: absolute; inset: 0; z-index: 1000001; display: flex;
+  align-items: center; justify-content: center; padding: 16px;
+  box-sizing: border-box; font-family: inherit;
+}
+#restart-confirm-modal .locked-zone-backdrop {
+  position: absolute; inset: 0; background: rgba(8, 18, 30, .62);
+  backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+}
+#restart-confirm-modal .locked-zone-card {
+  position: relative; z-index: 1; width: min(350px, 88vw); box-sizing: border-box;
+  padding: 20px 22px 18px; text-align: center; color: #263746;
+  background: linear-gradient(160deg, #fff 0%, #f1f8ff 100%);
+  border: 2px solid #8ac9f5; border-radius: 18px;
+  box-shadow: 0 12px 34px rgba(0,0,0,.32), inset 0 2px 0 rgba(255,255,255,.9);
+  animation: locked-zone-pop .22s ease-out both;
+}
+#restart-confirm-modal .locked-zone-icon {
+  width: 48px; height: 48px; margin: 0 auto 9px; display: grid;
+  place-items: center; font-size: 27px; border-radius: 50%;
+  background: linear-gradient(145deg, #fff1bd, #ffd66b);
+  box-shadow: 0 5px 0 #e6ad36, 0 8px 16px rgba(122,85,20,.2);
+}
+#restart-confirm-modal h2 { margin: 0 0 7px; color: #245b83; font-size: clamp(17px,2.4vw,20px); line-height: 1.25; }
+#restart-confirm-modal p { margin: 0 auto 15px; max-width: 290px; color: #435466; font-size: clamp(12px,1.8vw,14px); line-height: 1.45; }
+#restart-confirm-modal .restart-confirm-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+#restart-confirm-modal .locked-zone-close { min-width: 112px; min-height: 38px; padding: 8px 18px; border: 0; border-radius: 999px; color: #fff; background: linear-gradient(180deg,#31b7a5,#078575); box-shadow: 0 5px 0 #05695f,0 8px 16px rgba(0,100,90,.2); font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+#restart-confirm-modal .restart-cancel { color: #435466; background: linear-gradient(180deg,#eef3f7,#cbd7e1); box-shadow: 0 5px 0 #9aabb9; }
+#restart-confirm-modal .locked-zone-close:active { transform: translateY(3px); box-shadow: 0 2px 0 #05695f; }
+@media (max-width: 600px) {
+  #restart-confirm-modal { padding: 12px; }
+  #restart-confirm-modal .locked-zone-card { width: min(320px,88vw); padding: 17px 17px 15px; border-radius: 16px; }
+  #restart-confirm-modal .locked-zone-icon { width: 42px; height: 42px; font-size: 24px; margin-bottom: 8px; }
+  #restart-confirm-modal h2 { font-size: 17px; }
+  #restart-confirm-modal p { font-size: 12px; margin-bottom: 12px; }
+  #restart-confirm-modal .locked-zone-close { min-height: 35px; font-size: 12px; padding: 7px 16px; }
+}

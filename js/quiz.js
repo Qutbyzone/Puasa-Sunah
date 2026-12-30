@@ -53,7 +53,7 @@ window.MPI_QUIZ = {
                 <div class="activity-finish-card">
                   <h4>Tantangan Selesai!</h4>
                   <p class="finish-score">Skor Kamu: <strong>${finalPercentage}%</strong> (${score}/${questions.length} Benar)</p>
-                  <p class="finish-msg">${finalPercentage >= 70 ? "Hebat! Kamu telah memahami materi dengan baik!" : "Bagus! Kamu sudah berusaha dengan baik!"}</p>
+                  <p class="finish-msg">${finalPercentage >= 60 ? "Hebat! Kamu telah memahami materi dengan baik!" : "Bagus! Kamu sudah berusaha dengan baik!"}</p>
                 </div>
               `;
               if (typeof onFinish === "function") {

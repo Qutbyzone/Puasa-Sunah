@@ -178,7 +178,17 @@ window.MPI_NAV = {
 
     if (textEl) {
       const user = window.MPI_STORAGE.getUserName();
-      textEl.innerHTML = cur.text.replace("sahabat penjelajah", `<strong>${user}</strong>`);
+      const phrase = "sahabat penjelajah";
+      const parts = cur.text.split(phrase);
+      textEl.replaceChildren();
+      parts.forEach((part, index) => {
+        textEl.appendChild(document.createTextNode(part));
+        if (index < parts.length - 1) {
+          const strong = document.createElement("strong");
+          strong.textContent = user;
+          textEl.appendChild(strong);
+        }
+      });
     }
 
     // Set ekspresi Kaka sesuai slide
@@ -330,7 +340,12 @@ window.MPI_NAV = {
     const userName = window.MPI_STORAGE.getUserName();
     const greeting = document.getElementById("reflection-greeting");
     if (greeting) {
-      greeting.innerHTML = `Alhamdulillah, <strong>${userName}</strong>! Petualangan di Pulau Hikmah telah paripurna.`;
+      greeting.replaceChildren();
+      greeting.appendChild(document.createTextNode("Alhamdulillah, "));
+      const strong = document.createElement("strong");
+      strong.textContent = userName;
+      greeting.appendChild(strong);
+      greeting.appendChild(document.createTextNode("! Petualangan di Pulau Hikmah telah paripurna."));
     }
   }
 };

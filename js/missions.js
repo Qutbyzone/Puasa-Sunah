@@ -4,6 +4,23 @@
  */
 
 window.MPI_MISSIONS = {
+  PASSING_SCORE: 60,
+  pendingScores: {},
+
+  setPendingScore(missionId, score) {
+    const id = Number(missionId);
+    const value = Number(score);
+    if (!Number.isInteger(id) || id < 1 || id > 5 || !Number.isFinite(value)) return;
+    const normalized = Math.max(0, Math.min(100, Math.round(value)));
+    this.pendingScores[id] = Math.max(this.pendingScores[id] ?? 0, normalized);
+  },
+
+  getPendingScore(missionId) {
+    const id = Number(missionId);
+    const saved = window.MPI_STORAGE.load().scores?.[`misi${id}`] || 0;
+    return Math.max(saved, this.pendingScores[id] ?? 0);
+  },
+
   // 1. INISIALISASI MISI 1 (PANTAI PENGETAHUAN)
   initMisi1() {
     const claimBtn = document.getElementById("m1-claim-btn");
@@ -24,20 +41,23 @@ window.MPI_MISSIONS = {
 
     if (type === "pg") {
       window.MPI_QUIZ.renderPG(actContainer, window.MPI_DATA.activities.misi1.pg, (score) => {
-        if (score >= 60 && claimBtn) {
+        this.setPendingScore(1, score);
+        if (score >= this.PASSING_SCORE && claimBtn) {
           claimBtn.disabled = false;
           claimBtn.classList.add("pulse-ready");
         }
       });
     } else if (type === "tf") {
       window.MPI_QUIZ.renderTrueFalse(actContainer, window.MPI_DATA.activities.misi1.trueFalse, (score) => {
-        if (score >= 60 && claimBtn) {
+        this.setPendingScore(1, score);
+        if (score >= this.PASSING_SCORE && claimBtn) {
           claimBtn.disabled = false;
           claimBtn.classList.add("pulse-ready");
         }
       });
     } else if (type === "match") {
-      window.MPI_QUIZ.renderMatching(actContainer, window.MPI_DATA.activities.misi1.matching, () => {
+      window.MPI_QUIZ.renderMatching(actContainer, window.MPI_DATA.activities.misi1.matching, (score) => {
+        this.setPendingScore(1, score);
         if (claimBtn) {
           claimBtn.disabled = false;
           claimBtn.classList.add("pulse-ready");
@@ -64,14 +84,16 @@ window.MPI_MISSIONS = {
     const claimBtn = document.getElementById("m2-claim-btn");
 
     if (type === "group") {
-      window.MPI_QUIZ.renderGrouping(actContainer, window.MPI_DATA.activities.misi2.grouping, () => {
+      window.MPI_QUIZ.renderGrouping(actContainer, window.MPI_DATA.activities.misi2.grouping, (score) => {
+        this.setPendingScore(2, score);
         if (claimBtn) {
           claimBtn.disabled = false;
           claimBtn.classList.add("pulse-ready");
         }
       });
     } else if (type === "match") {
-      window.MPI_QUIZ.renderMatching(actContainer, window.MPI_DATA.activities.misi2.calendarMatching, () => {
+      window.MPI_QUIZ.renderMatching(actContainer, window.MPI_DATA.activities.misi2.calendarMatching, (score) => {
+        this.setPendingScore(2, score);
         if (claimBtn) {
           claimBtn.disabled = false;
           claimBtn.classList.add("pulse-ready");
@@ -99,13 +121,15 @@ window.MPI_MISSIONS = {
 
     if (type === "pg") {
       window.MPI_QUIZ.renderPG(actContainer, window.MPI_DATA.activities.misi3.pg, (score) => {
-        if (score >= 60 && claimBtn) {
+        this.setPendingScore(3, score);
+        if (score >= this.PASSING_SCORE && claimBtn) {
           claimBtn.disabled = false;
           claimBtn.classList.add("pulse-ready");
         }
       });
     } else if (type === "match") {
-      window.MPI_QUIZ.renderMatching(actContainer, window.MPI_DATA.activities.misi3.matching, () => {
+      window.MPI_QUIZ.renderMatching(actContainer, window.MPI_DATA.activities.misi3.matching, (score) => {
+        this.setPendingScore(3, score);
         if (claimBtn) {
           claimBtn.disabled = false;
           claimBtn.classList.add("pulse-ready");
@@ -127,7 +151,8 @@ window.MPI_MISSIONS = {
     }
 
     window.MPI_QUIZ.renderScenarios(actContainer, window.MPI_DATA.activities.misi4.scenarios, (pct) => {
-      if (pct >= 60 && claimBtn) {
+      this.setPendingScore(4, pct);
+      if (pct >= this.PASSING_SCORE && claimBtn) {
         claimBtn.disabled = false;
         claimBtn.classList.add("pulse-ready");
       }
@@ -140,11 +165,12 @@ window.MPI_MISSIONS = {
     const questions = window.MPI_DATA.activities.misi5.quiz;
 
     window.MPI_QUIZ.renderFinalQuiz(container, questions, (pct, correct, total) => {
-      // Simpan skor misi 5 dan selesaikan seluruh ekspedisi
-      window.MPI_STORAGE.completeMission(5, pct);
+      // Skor disimpan setelah siswa benar-benar mengklaim lencana puncak.
+      this.setPendingScore(5, pct);
 
       const finishArea = document.getElementById(container);
       if (finishArea) {
+        const passed = pct >= this.PASSING_SCORE;
         const pred = window.MPI_SCORING.getPredicate(pct);
         finishArea.innerHTML = `
           <div class="final-evaluation-finish">
@@ -160,16 +186,26 @@ window.MPI_MISSIONS = {
               <p>${pred.message}</p>
             </div>
             <div class="finish-actions">
-              <button class="nav-btn primary-btn pulse-ready" id="m5-claim-crown-btn">
-                🏆 Klaim Lencana Puncak & Buka Rapor
-              </button>
+              ${passed
+                ? `<button class="nav-btn primary-btn pulse-ready" id="m5-claim-crown-btn">🏆 Klaim Lencana Puncak & Buka Rapor</button>`
+                : `<p class="finish-msg">Nilai minimal kelulusan adalah ${this.PASSING_SCORE}. Silakan ulangi evaluasi akhir untuk membuka lencana puncak.</p><button class="nav-btn primary-btn" id="m5-retry-btn">Ulangi Evaluasi Akhir</button>`}
             </div>
           </div>
         `;
 
+        const retryBtn = document.getElementById("m5-retry-btn");
+        if (retryBtn) retryBtn.onclick = () => this.initMisi5();
+
         const crownBtn = document.getElementById("m5-claim-crown-btn");
         if (crownBtn) {
           crownBtn.onclick = () => {
+            const finalScore = this.getPendingScore(5);
+            if (finalScore < this.PASSING_SCORE) {
+              crownBtn.disabled = true;
+              return;
+            }
+            const saved = window.MPI_STORAGE.completeMission(5, finalScore);
+            if (!saved.completedMissions.includes(5) || !saved.badgesEarned.includes(5)) return;
             window.MPI_FEEDBACK.showBadgeCelebration(5, () => {
               window.MPI_NAV.goTo("SCR-010"); // Hasil Ekspedisi
             });

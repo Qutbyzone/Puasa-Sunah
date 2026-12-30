@@ -195,7 +195,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const claimBtn = document.getElementById(`m${m}-claim-btn`);
     if (claimBtn) {
       claimBtn.addEventListener("click", () => {
-        window.MPI_STORAGE.completeMission(m, 100);
+        const score = window.MPI_MISSIONS.getPendingScore(m);
+        if (score < window.MPI_MISSIONS.PASSING_SCORE) {
+          claimBtn.disabled = true;
+          claimBtn.classList.remove("pulse-ready");
+          return;
+        }
+        window.MPI_STORAGE.completeMission(m, score);
         window.MPI_FEEDBACK.showBadgeCelebration(m, () => {
           window.MPI_NAV.goTo("SCR-004"); // Kembali ke peta
         });
@@ -261,12 +267,28 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  const hideHelpModal = () => {
+    if (helpModal) helpModal.classList.remove("active");
+  };
+
   if (helpCloseBtn) {
     helpCloseBtn.addEventListener("click", () => {
       window.MPI_AUDIO.playClick();
-      if (helpModal) helpModal.classList.remove("active");
+      hideHelpModal();
     });
   }
+
+  if (helpModal) {
+    helpModal.addEventListener("click", (event) => {
+      if (event.target === helpModal) hideHelpModal();
+    });
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && helpModal && helpModal.classList.contains("active")) {
+      hideHelpModal();
+    }
+  });
 
   // 11. EVENT LISTENERS: KOLEKSI LENCANA & RAPOR
   const toBadgesBtns = document.querySelectorAll(".btn-open-badges");
@@ -287,16 +309,50 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 12. EVENT LISTENERS: REFLEKSI & MULAI ULANG
   const restartBtn = document.getElementById("restart-expedition-btn");
-  if (restartBtn) {
+  const restartConfirmModal = document.getElementById("restart-confirm-modal");
+  const restartConfirmCancel = document.getElementById("restart-confirm-cancel");
+  const restartConfirmAccept = document.getElementById("restart-confirm-accept");
+
+  const hideRestartConfirm = () => {
+    if (restartConfirmModal) restartConfirmModal.hidden = true;
+  };
+
+  if (restartBtn && restartConfirmModal) {
     restartBtn.addEventListener("click", () => {
-      if (confirm("Apakah kamu ingin mengulang petualangan dari awal? Progres akan direset.")) {
-        window.MPI_STORAGE.resetProgress();
-        window.MPI_NAV.hasVisitedMap = false;
-        window.MPI_AUDIO.playClick();
-        window.MPI_NAV.goTo("SCR-001");
-      }
+      window.MPI_AUDIO.playClick();
+      restartConfirmModal.hidden = false;
+      if (restartConfirmCancel) restartConfirmCancel.focus();
     });
   }
+
+  if (restartConfirmCancel) {
+    restartConfirmCancel.addEventListener("click", () => {
+      window.MPI_AUDIO.playClick();
+      hideRestartConfirm();
+    });
+  }
+
+  if (restartConfirmAccept) {
+    restartConfirmAccept.addEventListener("click", () => {
+      window.MPI_AUDIO.playClick();
+      hideRestartConfirm();
+      window.MPI_STORAGE.resetProgress();
+      window.MPI_NAV.hasVisitedMap = false;
+      window.MPI_NAV.goTo("SCR-001");
+    });
+  }
+
+  if (restartConfirmModal) {
+    restartConfirmModal.addEventListener("click", (event) => {
+      if (event.target.classList.contains("locked-zone-backdrop")) hideRestartConfirm();
+    });
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && restartConfirmModal && !restartConfirmModal.hidden) {
+      hideRestartConfirm();
+    }
+  });
 
   const printReportBtn = document.getElementById("print-report-btn");
   if (printReportBtn) {

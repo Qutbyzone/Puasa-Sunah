@@ -128,8 +128,9 @@ window.MPI_AUDIO = {
     if (!this._bgmPreferenceLoaded) {
       try {
         const saved = window.MPI_STORAGE && window.MPI_STORAGE.load();
-        if (saved && saved.audioSettings && typeof saved.audioSettings.bgmEnabled === "boolean") {
-          this.bgmEnabled = saved.audioSettings.bgmEnabled;
+        if (saved && saved.audioSettings) {
+          if (typeof saved.audioSettings.bgmEnabled === "boolean") this.bgmEnabled = saved.audioSettings.bgmEnabled;
+          if (typeof saved.audioSettings.sfxEnabled === "boolean") this.isMuted = !saved.audioSettings.sfxEnabled;
         }
       } catch (e) {
         console.warn("Preferensi musik latar tidak dapat dibaca; menggunakan pengaturan bawaan.", e);
@@ -165,7 +166,8 @@ window.MPI_AUDIO = {
       this.ctx = new AudioContext();
     }
     if (this.ctx && this.ctx.state === "suspended") {
-      this.ctx.resume();
+      const resumeResult = this.ctx.resume();
+      if (resumeResult && typeof resumeResult.catch === "function") resumeResult.catch(() => {});
     }
   },
 
@@ -364,10 +366,18 @@ window.MPI_AUDIO = {
 
   toggleMute() {
     this.isMuted = !this.isMuted;
+    try {
+      const state = window.MPI_STORAGE.load();
+      state.audioSettings = state.audioSettings || {};
+      state.audioSettings.sfxEnabled = !this.isMuted;
+      window.MPI_STORAGE.save(state);
+    } catch (e) {
+      console.warn("Preferensi suara tidak dapat disimpan.", e);
+    }
     if (this.isMuted) {
       this.stopBGM();
       this.stopSpeak();
-    } else {
+    } else if (this.bgmEnabled) {
       this.startBGM();
     }
     return this.isMuted;

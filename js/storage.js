@@ -38,7 +38,18 @@ window.MPI_STORAGE = {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return this.getDefaultState();
       const parsed = JSON.parse(raw);
-      return { ...this.getDefaultState(), ...parsed };
+      const defaults = this.getDefaultState();
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return defaults;
+      const merged = {
+        ...defaults,
+        ...parsed,
+        scores: { ...defaults.scores, ...(parsed.scores && typeof parsed.scores === "object" ? parsed.scores : {}) },
+        audioSettings: { ...defaults.audioSettings, ...(parsed.audioSettings && typeof parsed.audioSettings === "object" ? parsed.audioSettings : {}) }
+      };
+      merged.unlockedMissions = Array.isArray(merged.unlockedMissions) ? merged.unlockedMissions : [1];
+      merged.completedMissions = Array.isArray(merged.completedMissions) ? merged.completedMissions : [];
+      merged.badgesEarned = Array.isArray(merged.badgesEarned) ? merged.badgesEarned : [];
+      return merged;
     } catch (e) {
       console.warn("Gagal membaca localStorage, menggunakan data default", e);
       return this.getDefaultState();
@@ -71,9 +82,16 @@ window.MPI_STORAGE = {
   },
 
   // Menyelesaikan misi & membuka lencana
-  completeMission(missionId, score = 100) {
+  completeMission(missionId, score) {
     const state = this.load();
     const id = parseInt(missionId, 10);
+    const numericScore = Number(score);
+    if (!Number.isInteger(id) || id < 1 || id > 5 || !Number.isFinite(numericScore)) return state;
+    score = Math.max(0, Math.min(100, Math.round(numericScore)));
+
+    // Validasi kelulusan dipusatkan di lapisan penyimpanan agar semua jalur
+    // penyelesaian misi (termasuk pemanggilan langsung) mengikuti aturan sama.
+    if (score < 60 || !state.unlockedMissions.includes(id)) return state;
 
     if (!state.completedMissions.includes(id)) {
       state.completedMissions.push(id);
