@@ -184,7 +184,7 @@
 
             <!-- 4. Tombol Informasi -->
             <button class="header-circle-btn gold-circle-btn" id="map-btn-info" title="Informasi & Panduan Ekspedisi" aria-label="Informasi">
-              <span class="circle-btn-icon">❗</span>
+              <span class="circle-btn-icon">❓</span>
             </button>
           </div>
         </header>
@@ -231,7 +231,7 @@
           <div class="map-pin unlocked materi-pin" id="map-materi-btn" role="button" tabindex="0" aria-label="Buka Materi Pembelajaran" style="left: 16%; top: 30%;" title="Buka Materi Pembelajaran">
             <div class="pin-marker-circle materi-circle"><img src="assets/map-icons/materi-book.png" class="map-pin-icon" alt="" aria-hidden="true"></div>
             <div class="pin-label-box materi-label">
-              <span>Materi</span>
+              <span>MATERI</span>
             </div>
           </div>
 
@@ -723,21 +723,7 @@
           </div>
         </div>
       </section>
-
-      <!-- ======================================================== -->
-      <!-- TOMBOL FULLSCREEN GLOBAL (POJOK KANAN BAWAH SEMUA HALAMAN)-->
-      <!-- ======================================================== -->
-      <button id="global-bgm-btn" class="global-bgm-fab" type="button" title="Matikan musik latar" aria-label="Matikan musik latar" aria-pressed="true">
-        <span class="bgm-icon bgm-icon-on" aria-hidden="true">♫</span>
-        <span class="bgm-icon bgm-icon-off" aria-hidden="true" style="display:none">🔇</span>
-      </button>
-
-      <button id="global-fullscreen-btn" class="global-fullscreen-fab" title="Layar Penuh (Fullscreen)" aria-label="Layar Penuh (Fullscreen)">
-        <span class="fs-icon fs-icon-expand">⛶</span>
-        <span class="fs-icon fs-icon-compress" style="display: none;">🗗</span>
-      </button>
-
-      <!-- ========================================== -->
+<!-- ========================================== -->
       <!-- MODAL: UMPAN BALIK JAWABAN (FEEDBACK)      -->
       <!-- ========================================== -->
       <div id="feedback-modal" class="feedback-modal" role="dialog" aria-modal="true">
@@ -843,6 +829,22 @@
       </div>
 
     </div><!-- /app-stage -->
+
+      <!-- ======================================================== -->
+      <!-- TOMBOL GLOBAL: MUSIK DAN FULLSCREEN -->
+      <!-- Diposisikan di luar app-stage agar tidak ikut terpotong scaling -->
+      <!-- ======================================================== -->
+      <div class="global-controls-overlay" aria-label="Kontrol aplikasi">
+      <button id="global-bgm-btn" class="global-bgm-fab" type="button" title="Matikan musik latar" aria-label="Matikan musik latar" aria-pressed="true">
+        <span class="bgm-icon bgm-icon-on" aria-hidden="true">♫</span>
+        <span class="bgm-icon bgm-icon-off" aria-hidden="true" style="display:none">🔇</span>
+      </button>
+
+      <button id="global-fullscreen-btn" class="global-fullscreen-fab" title="Layar Penuh (Fullscreen)" aria-label="Layar Penuh (Fullscreen)">
+        <span class="fs-icon fs-icon-expand">⛶</span>
+        <span class="fs-icon fs-icon-compress" style="display: none;">🗗</span>
+      </button>
+      </div>
 
     <!-- PETUNJUK ROTASI UNTUK LAYAR HP PORTRAIT (DI AREA LETTERBOX) -->
     <div id="orientation-rotate-hint" class="orientation-rotate-hint" aria-hidden="true">
