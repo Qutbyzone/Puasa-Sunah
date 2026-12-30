@@ -499,39 +499,46 @@
 }
 
 @media (max-width: 768px) {
-  .map-canvas-container .map-pin { min-width: 88px; }
+  .map-canvas-container .map-pin { min-width: 96px; }
   .map-canvas-container .pin-marker-circle {
-    width: 68px; height: 68px; min-width: 68px;
-  }
-  .map-canvas-container .map-pin-icon { width: 54px; height: 54px; }
-  .map-canvas-container .materi-pin .pin-marker-circle {
     width: 74px; height: 74px; min-width: 74px;
   }
-  .map-canvas-container .materi-pin .map-pin-icon { width: 60px; height: 60px; }
+  .map-canvas-container .map-pin-icon { width: 60px; height: 60px; }
+  .map-canvas-container .materi-pin .pin-marker-circle {
+    width: 82px; height: 82px; min-width: 82px;
+  }
+  .map-canvas-container .materi-pin .map-pin-icon { width: 66px; height: 66px; }
   .map-canvas-container .pin-label-box {
-    max-width: 160px;
-    min-height: 30px;
-    padding: 6px 9px;
-    font-size: .72rem;
+    max-width: 175px;
+    min-height: 34px;
+    padding: 7px 11px;
+    font-size: .80rem;
   }
   .map-canvas-container .materi-pin .materi-label {
-    min-height: 32px;
-    font-size: .82rem;
+    min-height: 36px;
+    font-size: .90rem;
   }
+  .map-canvas-container .pin-status-label { font-size: .85em; }
 }
 
 @media (max-width: 480px) {
-  .map-canvas-container .map-pin { min-width: 76px; }
+  .map-canvas-container .map-pin { min-width: 86px; }
   .map-canvas-container .pin-marker-circle {
-    width: 58px; height: 58px; min-width: 58px;
+    width: 66px; height: 66px; min-width: 66px;
     border-width: 3px;
   }
-  .map-canvas-container .map-pin-icon { width: 46px; height: 46px; }
+  .map-canvas-container .map-pin-icon { width: 52px; height: 52px; }
   .map-canvas-container .materi-pin .pin-marker-circle {
-    width: 64px; height: 64px; min-width: 64px;
+    width: 72px; height: 72px; min-width: 72px;
   }
-  .map-canvas-container .materi-pin .map-pin-icon { width: 52px; height: 52px; }
-  .map-canvas-container .pin-label-box { max-width: 135px; font-size: .66rem; }
+  .map-canvas-container .materi-pin .map-pin-icon { width: 58px; height: 58px; }
+  .map-canvas-container .pin-label-box {
+    max-width: 150px;
+    min-height: 32px;
+    padding: 6px 10px;
+    font-size: .78rem;
+  }
+  .map-canvas-container .materi-pin .materi-label { font-size: .88rem; }
 }
 
 /* [Dihapus] Override posisi Misi 1 — posisi kini diatur via inline style */
