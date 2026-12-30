@@ -844,6 +844,17 @@
 
     </div><!-- /app-stage -->
 
+    <!-- MODAL ZONA TERKUNCI: berada di dalam app-viewport agar tetap tampil saat Full Screen -->
+    <div id="locked-zone-modal" class="locked-zone-modal" role="dialog" aria-modal="true" aria-labelledby="locked-zone-title" aria-describedby="locked-zone-message" hidden>
+      <div class="locked-zone-backdrop"></div>
+      <div class="locked-zone-card" role="document">
+        <div class="locked-zone-icon" aria-hidden="true">🔒</div>
+        <h2 id="locked-zone-title">Zona Masih Terkunci</h2>
+        <p id="locked-zone-message">Selesaikan misi sebelumnya terlebih dahulu untuk membuka zona ini.</p>
+        <button type="button" id="locked-zone-close" class="locked-zone-close">Mengerti</button>
+      </div>
+    </div>
+
     <!-- PETUNJUK ROTASI UNTUK LAYAR HP PORTRAIT (DI AREA LETTERBOX) -->
     <div id="orientation-rotate-hint" class="orientation-rotate-hint" aria-hidden="true">
       <span class="hint-icon">🔄</span>
