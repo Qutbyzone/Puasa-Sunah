@@ -93,6 +93,37 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Modal zona terkunci (modal HTML internal, bukan alert browser agar Full Screen tetap aktif)
+  const lockedZoneModal = document.getElementById("locked-zone-modal");
+  const lockedZoneMessage = document.getElementById("locked-zone-message");
+  const lockedZoneClose = document.getElementById("locked-zone-close");
+
+  const showLockedZoneModal = (missionId) => {
+    if (!lockedZoneModal || !lockedZoneMessage) return;
+    lockedZoneMessage.textContent = `Misi ${missionId} masih terkunci. Selesaikan misi sebelumnya terlebih dahulu!`;
+    lockedZoneModal.hidden = false;
+    if (lockedZoneClose) lockedZoneClose.focus();
+  };
+
+  const hideLockedZoneModal = () => {
+    if (lockedZoneModal) lockedZoneModal.hidden = true;
+  };
+
+  if (lockedZoneClose) lockedZoneClose.addEventListener("click", () => {
+    window.MPI_AUDIO.playClick();
+    hideLockedZoneModal();
+  });
+
+  if (lockedZoneModal) lockedZoneModal.addEventListener("click", (event) => {
+    if (event.target.classList.contains("locked-zone-backdrop")) hideLockedZoneModal();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && lockedZoneModal && !lockedZoneModal.hidden) {
+      hideLockedZoneModal();
+    }
+  });
+
   // 6. EVENT LISTENERS: PETA INTERAKTIF (5 PIN MISI + PIN MATERI)
   const mapPins = document.querySelectorAll(".map-pin[data-mission]");
   mapPins.forEach(pin => {
@@ -103,7 +134,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const isUnlocked = window.MPI_STORAGE.isMissionUnlocked(mid);
       if (!isUnlocked) {
         window.MPI_AUDIO.playWrong();
-        alert(`Misi ${mid} masih terkunci. Selesaikan misi sebelumnya terlebih dahulu!`);
+        showLockedZoneModal(mid);
         return;
       }
 
