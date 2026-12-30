@@ -499,15 +499,15 @@
 }
 
 @media (max-width: 768px) {
-  .map-canvas-container .map-pin { min-width: 96px; }
+  .map-canvas-container .map-pin { min-width: 104px; }
   .map-canvas-container .pin-marker-circle {
-    width: 74px; height: 74px; min-width: 74px;
+    width: 86px; height: 86px; min-width: 86px;
   }
-  .map-canvas-container .map-pin-icon { width: 60px; height: 60px; }
+  .map-canvas-container .map-pin-icon { width: 72px; height: 72px; }
   .map-canvas-container .materi-pin .pin-marker-circle {
-    width: 82px; height: 82px; min-width: 82px;
+    width: 94px; height: 94px; min-width: 94px;
   }
-  .map-canvas-container .materi-pin .map-pin-icon { width: 66px; height: 66px; }
+  .map-canvas-container .materi-pin .map-pin-icon { width: 78px; height: 78px; }
   .map-canvas-container .pin-label-box {
     max-width: 175px;
     min-height: 34px;
@@ -522,16 +522,16 @@
 }
 
 @media (max-width: 480px) {
-  .map-canvas-container .map-pin { min-width: 86px; }
+  .map-canvas-container .map-pin { min-width: 94px; }
   .map-canvas-container .pin-marker-circle {
-    width: 66px; height: 66px; min-width: 66px;
+    width: 78px; height: 78px; min-width: 78px;
     border-width: 3px;
   }
-  .map-canvas-container .map-pin-icon { width: 52px; height: 52px; }
+  .map-canvas-container .map-pin-icon { width: 64px; height: 64px; }
   .map-canvas-container .materi-pin .pin-marker-circle {
-    width: 72px; height: 72px; min-width: 72px;
+    width: 86px; height: 86px; min-width: 86px;
   }
-  .map-canvas-container .materi-pin .map-pin-icon { width: 58px; height: 58px; }
+  .map-canvas-container .materi-pin .map-pin-icon { width: 72px; height: 72px; }
   .map-canvas-container .pin-label-box {
     max-width: 150px;
     min-height: 32px;
@@ -732,4 +732,33 @@ body.pseudo-fullscreen #app-stage {
   font-weight: 800 !important;
   font-size: 1rem !important;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4) !important;
+}
+
+
+/* ========================================================
+   KHUSUS HP PORTRAIT: PERBESAR IKON MATERI & MISI 1–5
+   Ukuran kotak keterangan, font, dan label status TETAP.
+   ======================================================== */
+@media screen and (max-width: 900px) and (orientation: portrait) {
+  .map-canvas-container .map-pin:not(.materi-pin) .pin-marker-circle {
+    width: 112px !important;
+    height: 112px !important;
+    min-width: 112px !important;
+  }
+
+  .map-canvas-container .map-pin:not(.materi-pin) .map-pin-icon {
+    width: 94px !important;
+    height: 94px !important;
+  }
+
+  .map-canvas-container .materi-pin .pin-marker-circle {
+    width: 124px !important;
+    height: 124px !important;
+    min-width: 124px !important;
+  }
+
+  .map-canvas-container .materi-pin .map-pin-icon {
+    width: 106px !important;
+    height: 106px !important;
+  }
 }
