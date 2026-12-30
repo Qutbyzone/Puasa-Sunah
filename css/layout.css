@@ -742,52 +742,52 @@ body.pseudo-fullscreen #app-stage {
    ======================================================== */
 @media screen and (max-width: 900px) and (orientation: portrait) {
   .map-canvas-container .map-pin {
-    min-width: 132px;
-    transform: translateX(-50%) scale(2.75);
+    min-width: 116px;
+    transform: translateX(-50%) scale(2.05);
     transform-origin: center top;
   }
   .map-canvas-container .map-pin:hover,
   .map-canvas-container .map-pin:focus-visible {
-    transform: translateX(-50%) translateY(-2px) scale(2.82);
+    transform: translateX(-50%) translateY(-2px) scale(2.12);
   }
   .map-canvas-container .pin-marker-circle {
-    width: 124px;
-    height: 124px;
-    min-width: 124px;
+    width: 108px;
+    height: 108px;
+    min-width: 108px;
     border-width: 4px;
   }
   .map-canvas-container .map-pin-icon {
-    width: 104px;
-    height: 104px;
+    width: 88px;
+    height: 88px;
   }
   .map-canvas-container .materi-pin .pin-marker-circle {
-    width: 136px;
-    height: 136px;
-    min-width: 132px;
-  }
-  .map-canvas-container .materi-pin .map-pin-icon {
     width: 116px;
     height: 116px;
+    min-width: 116px;
+  }
+  .map-canvas-container .materi-pin .map-pin-icon {
+    width: 96px;
+    height: 96px;
   }
   .map-canvas-container .pin-label-box {
-    max-width: 160px;
-    min-height: 46px;
+    max-width: 132px;
+    min-height: 38px;
     margin-top: 7px;
-    padding: 10px 12px;
-    font-size: 1.55rem;
+    padding: 7px 9px;
+    font-size: 1.28rem;
     line-height: 1.12;
     gap: 5px;
     border-width: 2px;
     border-radius: 10px;
   }
   .map-canvas-container .materi-pin .materi-label {
-    min-height: 48px;
-    padding: 10px 14px;
-    font-size: 1.62rem;
+    min-height: 40px;
+    padding: 8px 12px;
+    font-size: 1.38rem;
     letter-spacing: .2px;
   }
   .map-canvas-container .pin-status-label {
-    font-size: 1.35rem;
+    font-size: 1.12rem;
     line-height: 1.1;
     white-space: normal;
     text-align: center;
