@@ -105,7 +105,7 @@ EKSPEDISI_PUASA_SUNAH/
 
 ## 5. Tata Suara dan Teknologi
 
-Aplikasi dapat memanfaatkan teknologi audio pada peramban untuk mendukung pengalaman belajar, seperti efek suara, musik, dan pembacaan teks narasi. Ketersediaan serta perilaku fitur audio dapat berbeda menurut peramban, perangkat, pengaturan suara, dan izin pengguna.
+Voice-over narasi diputar dari rekaman WAV yang disertakan di folder `assets/audio/narration/`. Aplikasi tidak menggunakan Google TTS, Web Speech, atau fallback suara sintetis untuk narasi. Musik latar tersedia di `assets/audio/music/`; efek suara antarmuka dapat menggunakan Web Audio API. Pemutaran audio dapat memerlukan interaksi pengguna terlebih dahulu sesuai kebijakan browser.
 
 ---
 
